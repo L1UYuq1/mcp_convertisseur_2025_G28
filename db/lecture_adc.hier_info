@@ -1,0 +1,195 @@
+|adc_manager
+clk_50M => divider:U1.clk
+raz_n => divider:U1.rst
+raz_n => counter:U2.rst
+raz_n => shift_register:U3.rst
+raz_n => timer:U4.rst
+raz_n => state_machine:U5.rst
+serial_data => shift_register:U3.serial_data
+chip_select <= state_machine:U5.chip_select
+clk_1Mhz <= divider:U1.clk_divided
+parallel_data[0] <= shift_register:U3.dout[0]
+parallel_data[1] <= shift_register:U3.dout[1]
+parallel_data[2] <= shift_register:U3.dout[2]
+parallel_data[3] <= shift_register:U3.dout[3]
+parallel_data[4] <= shift_register:U3.dout[4]
+parallel_data[5] <= shift_register:U3.dout[5]
+parallel_data[6] <= shift_register:U3.dout[6]
+parallel_data[7] <= shift_register:U3.dout[7]
+parallel_data[8] <= shift_register:U3.dout[8]
+parallel_data[9] <= shift_register:U3.dout[9]
+parallel_data[10] <= shift_register:U3.dout[10]
+parallel_data[11] <= shift_register:U3.dout[11]
+
+
+|adc_manager|divider:U1
+clk => clock_div_temp.CLK
+clk => temp[0].CLK
+clk => temp[1].CLK
+clk => temp[2].CLK
+clk => temp[3].CLK
+clk => temp[4].CLK
+rst => clock_div_temp.ACLR
+rst => temp[0].ACLR
+rst => temp[1].ACLR
+rst => temp[2].ACLR
+rst => temp[3].ACLR
+rst => temp[4].ACLR
+clk_divided <= clock_div_temp.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|adc_manager|counter:U2
+clk => rollover~reg0.CLK
+clk => doutt[0].CLK
+clk => doutt[1].CLK
+clk => doutt[2].CLK
+clk => doutt[3].CLK
+rst => rollover~reg0.ACLR
+rst => doutt[0].ACLR
+rst => doutt[1].ACLR
+rst => doutt[2].ACLR
+rst => doutt[3].ACLR
+go => doutt.OUTPUTSELECT
+go => doutt.OUTPUTSELECT
+go => doutt.OUTPUTSELECT
+go => doutt.OUTPUTSELECT
+go => rollover.OUTPUTSELECT
+restart => doutt.OUTPUTSELECT
+restart => doutt.OUTPUTSELECT
+restart => doutt.OUTPUTSELECT
+restart => doutt.OUTPUTSELECT
+restart => rollover.OUTPUTSELECT
+pass_by_3 <= Equal1.DB_MAX_OUTPUT_PORT_TYPE
+rollover <= rollover~reg0.DB_MAX_OUTPUT_PORT_TYPE
+dout[0] <= doutt[0].DB_MAX_OUTPUT_PORT_TYPE
+dout[1] <= doutt[1].DB_MAX_OUTPUT_PORT_TYPE
+dout[2] <= doutt[2].DB_MAX_OUTPUT_PORT_TYPE
+dout[3] <= doutt[3].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|adc_manager|shift_register:U3
+clk => doutt[0].CLK
+clk => doutt[1].CLK
+clk => doutt[2].CLK
+clk => doutt[3].CLK
+clk => doutt[4].CLK
+clk => doutt[5].CLK
+clk => doutt[6].CLK
+clk => doutt[7].CLK
+clk => doutt[8].CLK
+clk => doutt[9].CLK
+clk => doutt[10].CLK
+clk => doutt[11].CLK
+rst => doutt[0].ACLR
+rst => doutt[1].ACLR
+rst => doutt[2].ACLR
+rst => doutt[3].ACLR
+rst => doutt[4].ACLR
+rst => doutt[5].ACLR
+rst => doutt[6].ACLR
+rst => doutt[7].ACLR
+rst => doutt[8].ACLR
+rst => doutt[9].ACLR
+rst => doutt[10].ACLR
+rst => doutt[11].ACLR
+shift => doutt[11].ENA
+shift => doutt[10].ENA
+shift => doutt[9].ENA
+shift => doutt[8].ENA
+shift => doutt[7].ENA
+shift => doutt[6].ENA
+shift => doutt[5].ENA
+shift => doutt[4].ENA
+shift => doutt[3].ENA
+shift => doutt[2].ENA
+shift => doutt[1].ENA
+shift => doutt[0].ENA
+serial_data => doutt[0].DATAIN
+dout[0] <= doutt[0].DB_MAX_OUTPUT_PORT_TYPE
+dout[1] <= doutt[1].DB_MAX_OUTPUT_PORT_TYPE
+dout[2] <= doutt[2].DB_MAX_OUTPUT_PORT_TYPE
+dout[3] <= doutt[3].DB_MAX_OUTPUT_PORT_TYPE
+dout[4] <= doutt[4].DB_MAX_OUTPUT_PORT_TYPE
+dout[5] <= doutt[5].DB_MAX_OUTPUT_PORT_TYPE
+dout[6] <= doutt[6].DB_MAX_OUTPUT_PORT_TYPE
+dout[7] <= doutt[7].DB_MAX_OUTPUT_PORT_TYPE
+dout[8] <= doutt[8].DB_MAX_OUTPUT_PORT_TYPE
+dout[9] <= doutt[9].DB_MAX_OUTPUT_PORT_TYPE
+dout[10] <= doutt[10].DB_MAX_OUTPUT_PORT_TYPE
+dout[11] <= doutt[11].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|adc_manager|timer:U4
+clk => pulse~reg0.CLK
+clk => counter[0].CLK
+clk => counter[1].CLK
+clk => counter[2].CLK
+clk => counter[3].CLK
+clk => counter[4].CLK
+clk => counter[5].CLK
+clk => counter[6].CLK
+clk => counter[7].CLK
+clk => counter[8].CLK
+clk => counter[9].CLK
+clk => counter[10].CLK
+clk => counter[11].CLK
+clk => counter[12].CLK
+clk => counter[13].CLK
+clk => counter[14].CLK
+clk => counter[15].CLK
+clk => counter[16].CLK
+rst => pulse~reg0.ACLR
+rst => counter[0].ACLR
+rst => counter[1].ACLR
+rst => counter[2].ACLR
+rst => counter[3].ACLR
+rst => counter[4].ACLR
+rst => counter[5].ACLR
+rst => counter[6].ACLR
+rst => counter[7].ACLR
+rst => counter[8].ACLR
+rst => counter[9].ACLR
+rst => counter[10].ACLR
+rst => counter[11].ACLR
+rst => counter[12].ACLR
+rst => counter[13].ACLR
+rst => counter[14].ACLR
+rst => counter[15].ACLR
+rst => counter[16].ACLR
+enable => pulse.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+enable => counter.OUTPUTSELECT
+pulse <= pulse~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|adc_manager|state_machine:U5
+clk => ep~1.DATAIN
+rst => ep~3.DATAIN
+timer_100ms_end => Selector1.IN3
+timer_100ms_end => Selector0.IN2
+count_to_3 => Selector2.IN2
+count_to_3 => Selector1.IN1
+count_to_15 => Selector0.IN3
+count_to_15 => Selector2.IN1
+chip_select <= chip_select.DB_MAX_OUTPUT_PORT_TYPE
+start_100ms_timer <= start_100ms_timer.DB_MAX_OUTPUT_PORT_TYPE
+go_counter <= chip_select.DB_MAX_OUTPUT_PORT_TYPE
+register_enable <= register_enable.DB_MAX_OUTPUT_PORT_TYPE
+restart_counter <= restart_counter.DB_MAX_OUTPUT_PORT_TYPE
+
+

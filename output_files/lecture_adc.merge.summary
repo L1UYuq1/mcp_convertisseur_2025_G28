@@ -1,0 +1,14 @@
+Partition Merge Status : Successful - Tue Nov 04 11:31:15 2025
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : lecture_adc
+Top-level Entity Name : adc_manager
+Family : Cyclone IV E
+Total logic elements : 794
+    Total combinational functions : 540
+    Dedicated logic registers : 584
+Total registers : 584
+Total pins : 17
+Total virtual pins : 0
+Total memory bits : 12,288
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

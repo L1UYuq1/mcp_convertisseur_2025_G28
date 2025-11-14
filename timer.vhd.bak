@@ -1,0 +1,38 @@
+--déclaration des librairie
+
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_unsigned.all;
+use ieee.std_logic_arith.all;
+
+entity timer is
+    
+    generic(max: natural:=50);
+    port(clk_50M: in std_logic;
+    rst: in std_logic;
+    clk_1M: out std_logic); 
+end diviseur;
+
+architecture Beh of diviseur is
+
+begin
+
+    
+    --diviseur
+    process(clk_50M, rst)
+   	 variable temp:integer range 0 to max;
+    begin
+   	 if(rst='0') then
+   		 clk_1M<='0';
+   		 temp:=0;
+   	 elsif(rising_edge(clk_50M)) then
+   		 temp:=temp+1;
+   		 if(temp=max/2) then
+   			 clk_1M <= '1';
+			 elsif(temp=max) then
+			    temp:=0;
+				 clk_1M <= '0';
+   		 end if;
+   	 end if;
+    end process;
+end Beh;

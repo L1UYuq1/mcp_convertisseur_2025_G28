@@ -1,0 +1,7 @@
+
+State Machine - |adc_manager|state_machine:U5|ep
+Name ep.read_conversion ep.start_conversion ep.wait_100ms ep.start 
+ep.start 0 0 0 0 
+ep.wait_100ms 0 0 1 1 
+ep.start_conversion 0 1 0 1 
+ep.read_conversion 1 0 0 1 
